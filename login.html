@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+    <title>{__synxit_translate_auth_heading}</title>
+    <link rel="stylesheet" href="css/synxit.css" />
+
+</head>
+
+<body class="synxit-body-no-auth">
+    <div style="text-align: center;margin-top: 100px;">
+        <img draggable="false" src="img/banner.svg" style="width: 300px;">
+        <div style="margin-top: 10px;">
+            <div id="synxit-login-main" class="shadow synxit-login hide">
+                <div class="synxit-login-box">
+                    <div class="synxit-login-heading"><b>{__synxit_translate_auth_heading}</b>
+                    </div>
+                    <form action="">
+                        <div style="margin-top: 20px;">
+                            <div><input autocomplete="username" class="synxit-login-input" placeholder="{__synxit_translate_username}" id="synxit-login-user-value">
+                            </div>
+                            <div style="margin-top: 20px;"><input autocomplete="current-password" type="password" placeholder="{__synxit_translate_password}" class="synxit-login-input" id="synxit-login-password-value">
+                            </div>
+                        </div>
+                        <div id="login-wrong-auth" style="height: auto;max-height: 0px; margin-top: 0px; color: #FF0000;overflow: hidden;transition: .2s;">
+                            <div>
+                                <b>{__synxit_translate_wrong_credentials}</b>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <button class="synxit-login-button">
+                                {__synxit_translate_login}<img src="img/next-dark.svg">
+                            </button>
+                            <div style="margin-top: 20px;">
+                                <a class="synxit-login-link" href="#reset-password"><b>{__synxit_translate_forgot_password}</b></a>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+                <div class="mobile-hide synxit-login-box">
+                    <div class="qrcode" id="qrcode" draggable="false">
+                        <img draggable="false" class="synxit-qr-icon" src="img/banner.svg">
+                    </div>
+                </div>
+            </div>
+            <div id="synxit-login-require-2FA" class="shadow synxit-login hide">
+                <div class="synxit-login-box">
+                    <div class="synxit-login-heading"><b>Zweiter Faktor Erforderlich</b></div>
+                    <div style="margin-top: 5px;">
+                        <div style="color: var(--text-color);text-align: left; font-size: 12px;">Bitte wählen Sie einen
+                            der folgenden Faktoren aus, um sich bei synxit zu authentifizieren</div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <a href="#totp" style="text-decoration: none;">
+                            <div style="margin-top: 5px; padding: 15px; color: var(--text-color); text-align: left;border-radius: var(--round);background: var(--background-hover);cursor: pointer;">
+                                Einmalpasswort (TOTP)
+                            </div>
+                        </a>
+                        <a href="#webauthn" style="text-decoration: none;">
+                            <div style="margin-top: 5px; padding: 15px; color: var(--text-color); text-align: left;border-radius: var(--round);background: var(--background-hover);cursor: pointer;">
+                                Geräte Anmeldung (WebAuthn)
+                            </div>
+                        </a>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div style="margin-top: 20px;">
+                            <a class="synxit-login-link" href="#main"><b>{__synxit_translate_go_back}</b></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div id="synxit-login-pw-reset" class="shadow synxit-login hide">
+                <div class="synxit-login-box">
+                    <div class="synxit-login-heading"><b>{__synxit_translate_reset_password}</b></div>
+                    <div style="margin-top: 20px;">
+                        <div><input placeholder="{__synxit_translate_username}" autocomplete="username" class="synxit-login-input">
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="synxit-login-button">
+                            Reset<img src="img/next-dark.svg">
+                        </button>
+                        <div style="margin-top: 20px;">
+                            <a class="synxit-login-link" href="#main"><b>{__synxit_translate_go_back}</b></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="synxit-login-totp" class="shadow synxit-login hide">
+                <div class="synxit-login-box">
+                    <div class="synxit-login-heading"><b>Einmalpasswort</b></div>
+                    <div style="margin-top: 20px;">
+                        <div><input id="synxit-login-totp-value" placeholder="Einmalpasswort" inputmode="numeric" onkeypress="totp_key_press(event, this);" autocomplete="off" class="synxit-login-input">
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button onclick="validate_totp(document.getElementById('synxit-login-totp-value').value)" class="synxit-login-button">
+                            {__synxit_translate_login} <img src="img/next-dark.svg">
+                        </button>
+                        <div style="margin-top: 20px;">
+                            <a class="synxit-login-link" href="#main"><b>{__synxit_translate_go_back}</b></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="synxit-login-webauthn" class="shadow synxit-login hide">
+                <div class="synxit-login-box">
+                    <div class="synxit-login-heading"><b>Anmelden mit Webauthn</b></div>
+                    <div style="margin-top: 20px;">
+                        <div><input placeholder="Nutzername" autocomplete="username" class="synxit-login-input">
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="synxit-login-button">
+                            {__synxit_translate_login}<img src="img/next-dark.svg">
+                        </button>
+                        <div style="margin-top: 20px;">
+                            <a class="synxit-login-link" href="#main"><b>{__synxit_translate_go_back}</b></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div><br /><br />
+        <div id="synxit-login-ip-block" class="shadow synxit-login hide">
+            <div class="synxit-login-box" style="color: #ccc;">
+                Es wurden mehrere ungültige Anmeldeversuche von Deiner IP-Adresse festgestellt
+            </div>
+        </div>
+    </div>
+    <div class="synxit-login-footer">
+        <b><a class="synxit-login-link-dark" href="/privacy/">{__synxit_translate_privacy}</a> - <a class="synxit-login-link-dark" href="/imprint/">{__synxit_translate_imprint}</a></b>
+    </div>
+    <div class="synxit-bottom-right-message">{__synxit_var_bottom_right_message}</div>
+</body>
+<script type="text/javascript" src="js/qrcode.js"></script>
+
+<script type="module">
+    import {
+        telemetry
+    } from "./js/synxit/telemetry.mjs";
+
+    import {
+        sha512,
+        importPBKDF2
+    } from "./js/synxit/crypto.mjs";
+
+
+
+    document.getElementById("qrcode").append(QRCode({
+        msg: 'e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8',
+        pad: 2,
+        ecl: "H",
+        pal: ["#181818", "#FFF"]
+    }));
+
+    function totp_key_press(ev, t) {
+        if (isNaN(ev.key) || t.value.length >= 6) {
+            ev.preventDefault();
+            return false;
+        } else {
+
+        }
+
+    }
+
+    function show(e) {
+        e.style.display = "flex";
+        setTimeout(() => {
+            e.classList.remove("hide");
+        }, 10);
+    }
+
+    function hide(e) {
+        e.classList.add("hide")
+    }
+
+    function remove(e) {
+        e.style.display = "none";
+    }
+
+    const synxit_login_main = document.getElementById("synxit-login-main");
+    const synxit_login_webauthn = document.getElementById("synxit-login-webauthn");
+    const synxit_login_pw_reset = document.getElementById("synxit-login-pw-reset");
+    const synxit_login_require_2FA = document.getElementById("synxit-login-require-2FA");
+
+    const synxit_login_totp = document.getElementById("synxit-login-totp");
+
+    function load() {
+        hide(synxit_login_main)
+        hide(synxit_login_pw_reset);
+        hide(synxit_login_webauthn);
+        hide(synxit_login_require_2FA);
+        hide(synxit_login_totp);
+        setTimeout(() => {
+            remove(synxit_login_main)
+            remove(synxit_login_pw_reset)
+            remove(synxit_login_webauthn)
+            remove(synxit_login_require_2FA);
+            remove(synxit_login_totp);
+            if (window.location.hash == "#reset-password") {
+                show(synxit_login_pw_reset);
+            } else if (window.location.hash == "#webauthn") {
+                show(synxit_login_webauthn);
+            } else if (window.location.hash == "#2FA") {
+                show(synxit_login_require_2FA);
+            } else if (window.location.hash == "#totp") {
+                show(synxit_login_totp);
+            } else {
+                show(synxit_login_main);
+
+            }
+
+        }, 1000);
+    }
+    window.addEventListener("hashchange", load);
+    window.addEventListener("load", load);
+
+    function login() {
+        get_challenge(document.getElementById("synxit-login-user-value").value, document.getElementById("synxit-login-password-value").value);
+
+    }
+    document.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        login();
+    });
+
+    function validate_challenge(hash, user, callback = challenge_result) {
+        let xhr = new XMLHttpRequest();
+        let url = "http://localhost/api/auth";
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var out = JSON.parse(xhr.responseText);
+                if (out["success"]) {
+                    telemetry("server", "success", "Challenge verified");
+                } else {
+                    telemetry("server", "debug", "Challenge incorrect result");
+                }
+                callback(out);
+            }
+        };
+        var data = JSON.stringify({
+            "function": "validate_challenge",
+            "data": {
+                "challenge": hash
+            }
+        });
+        xhr.send(data);
+    }
+
+    function validate_totp(totp, callback = challenge_result) {
+        let xhr = new XMLHttpRequest();
+        let url = "http://localhost/api/auth";
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var out = JSON.parse(xhr.responseText);
+                callback(out);
+            }
+        };
+        var data = JSON.stringify({
+            "function": "auth_totp",
+            "data": {
+                "totp": totp
+            }
+        });
+        xhr.send(data);
+    }
+    async function challenge_result(out) {
+        if (out["success"]) {
+            if (out["data"]["require_2FA"]) {
+                window.location.assign("#totp")
+            } else {
+                hide(synxit_login_main);
+                console.log(await importPBKDF2(JSON.stringify(out["data"]["privateKeyRing"]["mainKeyRing"]), document.getElementById("synxit-login-password-value").value));
+                setTimeout(() => {
+                    remove(synxit_login_main);
+                    //show(synxit_login_load)
+                    window.location.assign("/");
+                }, 1000);
+            }
+            document.getElementById("login-wrong-auth").style.maxHeight = "0px";
+            document.getElementById("login-wrong-auth").style.marginTop = "0px";
+            document.getElementById("synxit-login-user-value").value = "";
+            document.getElementById("synxit-login-password-value").value = "";
+        } else {
+            document.getElementById("login-wrong-auth").style.maxHeight = "20px";
+            document.getElementById("login-wrong-auth").style.marginTop = "20px";
+            document.getElementById("synxit-login-user-value").value = "";
+            document.getElementById("synxit-login-password-value").value = "";
+        }
+    }
+
+    function get_challenge(user, password) {
+        let xhr = new XMLHttpRequest();
+        let url = "http://localhost/api/auth";
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                var out = JSON.parse(xhr.responseText);
+                if (out["success"]) {
+                    telemetry("server", "debug", "Challenge generated");
+                    telemetry("client", "debug", "Challenge received");
+                    sha512(out["data"]["salt"] + password)
+                        .then((hash) => {
+                            telemetry("client", "info", "Password hashed with SHA512");
+                            sha512(hash + out["data"]["challenge"])
+                                .then((c) => {
+                                    validate_challenge(c);
+                                });
+                        });
+                } else {
+
+                }
+
+            }
+        };
+        var data = JSON.stringify({
+            "function": "get_challenge",
+            "data": {
+                "user": user
+            }
+        });
+        xhr.send(data);
+    }
+    telemetry("client", "debug", "synxit/telemetry loaded successfully");
+</script>
+
+</html>

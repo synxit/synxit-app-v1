@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+    <title>synxit</title>
+    <link rel="stylesheet" href="css/synxit.css" />
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+</head>
+</head>
+
+<body class="synxit-body">
+    <div id="synxit-presist-content">
+        <div>
+            <div id="synxit-header">
+                <div>
+                    <img draggable="false" src="img/banner.svg" id="header-default-icon" height="60px" /><img src="img/icon.svg" id="header-mobile-icon" height="50px" />
+                </div>
+                <div class="header-center">
+                    <a draggable="false" href="#/dashboard">
+                        <img draggable="false" class="header-app-icon" src="img/dashboard-icon.svg" />
+                        <div>{__synxit_translate_app_dashboard}</div>
+                    </a>
+                    <a draggable="false" href="#/files">
+                        <img draggable="false" class="header-app-icon" src="img/files-icon.svg" />
+                        <div>{__synxit_translate_app_files}</div>
+                    </a>
+                    <a draggable="false" href="#/chats">
+                        <img draggable="false" class="header-app-icon" src="img/chats-icon.svg" />
+                        <div>{__synxit_translate_app_chats}</div>
+                    </a>
+                    <a draggable="false" href="#/calendar">
+                        <img draggable="false" class="header-app-icon" src="img/calendar_ico.svg" />
+                        <div>{__synxit_translate_app_calendar}</div>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <img src="img/notification_0.svg" draggable="false" class="header-icon cursor-pointer" />
+                    <img src="img/search_ico.svg" draggable="false" class="header-icon cursor-pointer" id="header-search" />
+                    <img draggable="false" class="header-icon user-avatar-data-value-me" id="header-user-avatar" />
+                    <div class="synxit-header-status-icon user-status-data-value-me"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="synxit-context-menu" id="synxit-header-menu" style="top: 70px; right: 10px;">
+            <div id="synxit-header-menu-user-row">
+                <div id="header-menu-status-btn" class="user-status-data-value-me" tabindex="0"></div>
+                <div class="user-display-name-data-value-me" tabindex="0"></div>
+            </div>
+            <div class="synxit-menu-option" id="snowflake-statustext" style="display: flex;">
+                <div>
+                    <label id="snowflake-switch-class" for="enable-snowflake" class="switch" tabindex="0">
+                        <input tabindex="-1" type="checkbox" id="enable-snowflake">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div style="margin-left: 10px;line-height: 25px">
+                    Snowflake
+                </div>
+                <button style="display: none" type="button" id="retry">__MSG_popupRetry__</button>
+
+            </div>
+            <div class="synxit-menu-option" tabindex="0" id="header-menu-settings-btn">{__synxit_translate_settings}</div>
+            <div class="synxit-menu-option" tabindex="0">{__synxit_translate_help}</div>
+            <div class="synxit-menu-option" tabindex="0">{__synxit_translate_privacy}</div>
+            <div class="synxit-menu-option" tabindex="0">{__synxit_translate_imprint}</div>
+            <div class="synxit-menu-option" tabindex="0" id="synxit-menu-logout">{__synxit_translate_logout}</div>
+
+        </div>
+
+        <div class="synxit-context-menu" id="synxit-search-menu" style="top: 70px; right: 70px; display: none; min-height: 150px; width: 230px;">
+            <div class="synxit-input-box-container">
+                <input class="synxit-input-box-input" id="synxit-search-menu-input" autocomplete="off" />
+                <div class="synxit-input-box-label secondary-background">Suche</div>
+            </div>
+        </div>
+        <div class="synxit-bottom-right-message">{__synxit_var_bottom_right_message}</div>
+    </div>
+    <div id="synxit-page-content">
+
+    </div>
+    <div style="display: none;">
+        <div class="synxit-template" id="synxit-settings-template">
+            <div class="synxit-modal-body-side-nav-bar">
+                <div class="side-nav-bar-entry active">{__synxit_translate_settings_profile}</div>
+                <div class="side-nav-bar-entry">{__synxit_translate_settings_security}</div>
+                <div class="side-nav-bar-entry">{__synxit_translate_settings_sessions}</div>
+                <div class="side-nav-bar-entry">{__synxit_translate_settings_social}</div>
+            </div>
+            <div style="height: 100%; overflow: auto; width: 100%;">
+                <div>
+                    <div>
+                        {__synxit_translate_email_address}
+                    </div>
+                    <div class="synxit-input-box-container">
+                        <input class="synxit-input-box-input" type="email" />
+                        <div class="synxit-input-box-label secondary-background">Email</div>
+                    </div>
+                </div>
+                <div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="synxit-template" id="synxit-set-status-template">
+            <div class="overflow-auto" style="width: 100%">
+                <div style="display: flex; font-size: 25px; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding: 15px;">
+                    <div style="padding-right: 10px;">&#x1F7E2;</div>
+                    <div>Online</div>
+                </div>
+                <div style="display: flex; font-size: 25px; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding: 15px;">
+                    <div style="padding-right: 10px;">&#x1F534;</div>
+                    <div>Offline</div>
+                </div>
+                <div style="display: flex; font-size: 25px; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding: 15px;">
+                    <div style="padding-right: 10px;">&#x1F47B;</div>
+                    <div>Unsichtbar</div>
+                </div>
+                <div style="display: flex; font-size: 25px; color: var(--text-color); border-bottom: 1px solid var(--border-color); padding: 15px;">
+                    <div style="padding-right: 10px;">&#x26D4;</div>
+                    <div>Nicht stören</div>
+                </div>
+                <div style="display: flex; font-size: 25px; color: var(--text-color); padding: 15px;">
+                    <div style="padding-right: 10px;">&#x1F334;</div>
+                    <div>Urlaub</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script type="module" src="js/synxit/main.js"></script>
+<script>
+
+</script>
+
+</html>

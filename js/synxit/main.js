@@ -1,0 +1,102 @@
+import { makeRequest } from "./utils.mjs";
+import { telemetry } from "./telemetry.mjs";
+import { initUI } from "./ui.mjs";
+import { init as filesInit, main as filesMain } from "./files.mjs";
+import { int as dashboardInt, main as dashboardMain } from "./dashboard.mjs";
+import { config } from "../../config.js";
+import { translate, translateText, translateElement } from "./translate.mjs";
+
+var _BackgroundServices = {
+  currentApp: [],
+  global: [],
+};
+
+var _SessionData = {};
+
+window.addEventListener("load", async () => {
+  translateElement(document.body);
+  const session_data = await makeRequest(config["api"] + "api/session", JSON.stringify({ function: "get_session", session: localStorage.getItem("session") }));
+  if (session_data["success"]) {
+    _SessionData = session_data["data"];
+  }
+  initUI();
+  // For tabbing for checkboxes with labels
+  document.querySelectorAll("label").forEach((x) => {
+    x.addEventListener(
+      "keypress",
+      function (evt) {
+        if (evt.key === " ") {
+          document.getElementById(x.htmlFor).checked = !document.getElementById(x.htmlFor).checked;
+        }
+      },
+      false
+    );
+  });
+
+  render_function_classes();
+  init();
+});
+
+window.addEventListener("hashchange", init);
+var currentApp = "";
+async function init() {
+  var hash = window.location.hash;
+  _BackgroundServices.currentApp.forEach((id) => {
+    clearInterval(id);
+  });
+  _BackgroundServices.currentApp = [];
+  if (hash == "#/chats") {
+    currentApp = "chats";
+  } else if (hash.startsWith("#/files")) {
+    if (currentApp != "files") {
+      telemetry("client", "debug", "Loading files app");
+      await loadAppHTML("files");
+      filesInit();
+    }
+    telemetry("client", "debug", "Running file app main function");
+    currentApp = "files";
+    filesMain(hash);
+  } else if (hash.startsWith("#/@")) {
+    currentApp = "profile";
+  } else if (hash == "#/passwords") {
+    currentApp = "passwords";
+  } else if (hash.startsWith("#/dashboard")) {
+    if (currentApp != "dashboard") {
+      telemetry("client", "debug", "Loading Dashboard app");
+      await loadAppHTML("dashboard");
+      dashboardInt();
+    }
+    telemetry("client", "debug", "Running dashboard app main function");
+    currentApp = "dashboard";
+    dashboardMain(hash);
+  } else {
+    window.location.hash = "#/dashboard";
+  }
+}
+
+function loadAppHTML(app) {
+  return new Promise(function (resolve) {
+    let resURL = "html/" + app + ".html";
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", resURL, true);
+    xhr.send();
+    xhr.onload = function () {
+      document.querySelector("#synxit-page-content").innerHTML = translateText(xhr.response);
+      render_function_classes();
+      resolve(true);
+    };
+  });
+}
+
+function render_function_classes() {
+  document.querySelectorAll(".user-display-name-data-value-me").forEach((e) => {
+    e.innerText = _SessionData["user"]["displayName"];
+  });
+
+  document.querySelectorAll(".user-status-data-value-me").forEach((e) => {
+    e.innerText = _SessionData["user"]["statusIcon"];
+  });
+  document.querySelectorAll(".user-avatar-data-value-me").forEach((e) => {
+    e.src = config["api"] + "avatar/" + _SessionData["user"]["id"];
+  });
+}
