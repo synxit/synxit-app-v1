@@ -698,14 +698,13 @@ input[readonly="true"] {
   font-size: 20px;
 }
 
-.synxit-file-app-file-view {
-  width: 100%;
+.synxit-file-app-file-view-background {
+  background: var(--background);
   height: 100%;
+  width: 100%;
   position: absolute;
   top: 0;
   left: 0;
-  background: var(--background);
-  z-index: 1;
 }
 
 button.synxit-login-button {
@@ -1070,8 +1069,7 @@ input:checked+.slider:before {
   height: 100%;
 }
 
-.synxit-modal-container>.synxit-modal-background,
-.synxit-file-app-file-view-background {
+.synxit-modal-container>.synxit-modal-background {
   position: absolute;
   top: 0px;
   left: 0px;
