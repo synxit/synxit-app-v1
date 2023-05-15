@@ -277,7 +277,7 @@ function openFile(p) {
   const background = document.createElement("div");
   background.classList.add("synxit-file-app-file-view-background");
   background.addEventListener("click", () => {
-    background.remove();
+    container.remove();
   });
   const fileView = document.createElement("div");
   fileView.innerHTML = p;
