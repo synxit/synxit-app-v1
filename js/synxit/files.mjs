@@ -278,6 +278,7 @@ function openFile(p) {
   background.classList.add("synxit-file-app-file-view-background");
   background.addEventListener("click", () => {
     container.remove();
+    window.location.hash = "#/files" + removeFileFromPath(window.location.hash.split("#/files")[1]);
   });
   const fileView = document.createElement("div");
   fileView.innerHTML = p;
