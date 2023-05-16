@@ -4,7 +4,8 @@ import { initUI } from "./ui.mjs";
 import { init as filesInit, main as filesMain } from "./files.mjs";
 import { int as dashboardInt, main as dashboardMain } from "./dashboard.mjs";
 import { config } from "../../config.js";
-import { translate, translateText, translateElement } from "./translate.mjs";
+import { translateText, translateElement } from "./translate.mjs";
+import { addListener } from "./broadcast.mjs";
 
 var _BackgroundServices = {
   currentApp: [],
@@ -18,6 +19,14 @@ window.addEventListener("load", async () => {
   const session_data = await makeRequest(config["api"] + "api/session", JSON.stringify({ function: "get_session", session: localStorage.getItem("session") }));
   if (session_data["success"]) {
     _SessionData = session_data["data"];
+  } else {
+    document.body.innerHTML = "";
+    addListener("logged_in", () => {
+      window.location.reload();
+      window.focus();
+    });
+    window.open("login.html", "login", "menubar=0,frame=0,resizable=0,width=350,height=400");
+    return;
   }
   initUI();
   // For tabbing for checkboxes with labels
