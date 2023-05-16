@@ -4,7 +4,7 @@ import { telemetry } from "./telemetry.mjs";
 import { translate } from "./translate.mjs";
 import { createFileList } from "./ui.mjs";
 import { downloadURI, makeRequest } from "./utils.mjs";
-import { vfscCreateFile, vfscCreateFolder, vfscDeleteFile, vfscGetFile, vfscListContent } from "./vfsc.mjs";
+import { vfscCreateFile, vfscCreateFolder, vfscDelete, vfscDeleteFile, vfscGetFile, vfscListContent } from "./vfsc.mjs";
 
 export function init() {
   function synxitFileAppCreateMenu() {
@@ -17,8 +17,16 @@ export function init() {
 
   function hideFileAppMenu(e) {
     if (!e.target.matches("#synxit-file-app-create-menu-btn") && !document.querySelector("#synxit-file-app-create-menu").contains(e.target)) {
-      document.getElementById("synxit-file-app-create-menu").style.display = "none";
+      resetFileAppMenu();
     }
+  }
+
+  function resetFileAppMenu() {
+    document.getElementById("synxit-file-app-create-menu").style.display = "none";
+    document.getElementById("synxit-file-app-create-folder-btn").style.display = "flex";
+    document.getElementById("synxit-file-app-create-folder-container").classList.remove("no-hover");
+    document.getElementById("synxit-file-app-create-folder-input").style.display = "none";
+    document.getElementById("synxit-file-app-create-folder-value").value = "";
   }
   window.addEventListener("click", hideFileAppMenu);
   window.document.querySelector("#synxit-file-app-create-menu-btn").addEventListener("click", synxitFileAppCreateMenu);
@@ -29,12 +37,18 @@ export function init() {
   });
 
   document.getElementById("synxit-file-app-create-folder-btn").addEventListener("click", async () => {
-    var folderName = prompt("{__synxit_translate_folder_name}");
+    document.getElementById("synxit-file-app-create-folder-btn").style.display = "none";
+    document.getElementById("synxit-file-app-create-folder-container").classList.add("no-hover");
+    document.getElementById("synxit-file-app-create-folder-input").style.display = "flex";
+  });
+
+  document.getElementById("synxit-file-app-create-folder-apply").addEventListener("click", async () => {
     var currentPath = window.location.hash.split("#/files")[1];
-    await vfscCreateFolder(currentPath, folderName);
-    document.getElementById("synxit-file-app-create-menu").style.display = "none";
+    await vfscCreateFolder(currentPath, document.getElementById("synxit-file-app-create-folder-value").value);
+    resetFileAppMenu();
     await update_file_list(currentPath);
   });
+
   document.querySelector("input[type=file]").addEventListener("change", async (e) =>
     uploadFilesToFileChunks(e, await importAESCryptoKey("26cc700396b6260a6024450b765c0c6c10efb9c7f3b049e60b5f0cfc7bb42754"), async (x) => {
       const file_id = Date.now();
@@ -127,7 +141,7 @@ async function update_file_list(currentpath) {
       {
         text: "Delete", //Delete
         click: async (e) => {
-          await vfscDeleteFile(currentpath + e.closest(".synxit-list-box").dataset.name);
+          await vfscDelete(currentpath + e.closest(".synxit-list-box").dataset.name);
           await update_file_list(currentpath);
         },
       },

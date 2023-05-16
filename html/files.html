@@ -5,12 +5,16 @@
     <div class="synxit-file-main-page">
         <div class="synxit-file-topbar">
             <div id="synxit-file-app-create-menu" class="synxit-context-menu">
-                <div>
+                <div id="synxit-file-app-create-folder-container" class="no-hover">
                     <div style="display: flex" id="synxit-file-app-create-folder-btn">
                         <img src="img/folder.svg" height="20px" style="padding:5px; padding-left: 0px;">
                         <div>
                             {__synxit_translate_files_create_folder}
                         </div>
+                    </div>
+                    <div style="display: none" id="synxit-file-app-create-folder-input">
+                        <input type="text" id="synxit-file-app-create-folder-value" class="synxit-new-folder-name" placeholder="{__synxit_translate_files_folder_name}" />
+                        <img src="img/sub_dir.svg" id="synxit-file-app-create-folder-apply" height="20px" style="padding:5px; padding-left: 0px;">
                     </div>
                 </div>
                 <div>

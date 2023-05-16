@@ -274,7 +274,7 @@ a {
   transition: var(--transition);
 }
 
-#synxit-file-app-create-menu>div:hover {
+#synxit-file-app-create-menu>div:not(.no-hover):hover {
   background: var(--background-hover);
 }
 
@@ -338,6 +338,8 @@ a {
   color: var(--text-color);
   line-height: 60px;
   font-size: 20px;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .synxit-list-container>.synxit-list-box>.synxit-list-context-btn,
@@ -687,6 +689,18 @@ input[readonly="true"] {
   border-radius: var(--round);
   margin: auto;
   display: flex;
+}
+
+.synxit-new-folder-name {
+  background: none;
+  border-radius: var(--round);
+  border: 1px solid var(--border-color);
+  outline: none;
+  margin: 2.5px 0;
+  padding: 2.5px 5px;
+  line-height: 18px;
+  color: var(--text-color);
+  width: 100%;
 }
 
 .synxit-login.hide {

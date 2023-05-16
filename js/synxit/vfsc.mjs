@@ -17,6 +17,16 @@ export async function vfscDeleteFile(path, vfscParam = undefined) {
   return (await setVFSC(vfsc))["success"];
 }
 
+export async function vfscDelete(path) {
+  if (await isFile(path)) {
+    console.log("is file");
+    await vfscDeleteFile(path);
+  } else {
+    console.log("is folder");
+    await vfscDeleteFolder(path);
+  }
+}
+
 /**
  * Get file meta from vfsc
  * @param {string} path
@@ -155,6 +165,50 @@ export async function vfscCreateFolder(path, folder, vfscParam) {
   await setVFSC(vfsc);
   console.log(vfsc);
 }
+vfscDeleteFolder("/test/");
+
+export async function vfscDeleteFolder(path, vfscParam) {
+  var vfsc = await getVFSC(vfscParam);
+  var folderContent = await vfscFolderContent(path, vfsc);
+  function recursiveGetFileIDs(obj) {
+    var fileIDs = [];
+    console.log(obj);
+    Object.keys(obj).forEach((key) => {
+      if (obj[key]["file"]) {
+        fileIDs.push(obj[key]["id"]);
+      } else {
+        fileIDs = fileIDs.concat(recursiveGetFileIDs(obj[key]["_content"]));
+      }
+    });
+    return fileIDs;
+  }
+  var ids = recursiveGetFileIDs(folderContent["_content"]);
+  for (let i = 0; i < ids.length; i++) {
+    await delete_file(ids[i]);
+  }
+  vfsc = deleteFileFromVFSCArray(path2array(path), vfsc);
+  await setVFSC(vfsc);
+}
+
+async function vfscFolderContent(path, vfscParam) {
+  var vfsc = await getVFSC(vfscParam);
+  if (path != "/") {
+    if (path.endsWith("/")) {
+      path = path.slice(0, -1);
+    }
+    const pathArray = path2array(path);
+    function get_path(obj, [prop, ...rest]) {
+      if (!rest.length) {
+        return obj[prop];
+      } else {
+        return get_path(obj[prop], rest);
+      }
+    }
+    return get_path(vfsc, pathArray);
+  } else {
+    return vfsc;
+  }
+}
 
 /**
  * Check if path a file or a folder
@@ -162,7 +216,7 @@ export async function vfscCreateFolder(path, folder, vfscParam) {
  * @param {Object} [vfscParam]
  * @returns {boolean}
  */
-async function isFile(path, vfscParam = undefined) {
+export async function isFile(path, vfscParam = undefined) {
   const vfsc = await getVFSC(vfscParam);
   const pathArray = path2array(path);
 
