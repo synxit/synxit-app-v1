@@ -5,6 +5,8 @@ import { translation as translationFR } from "../../locals/fr.mjs";
 import { translation as translationES } from "../../locals/es.mjs";
 import { translation as translationIT } from "../../locals/it.mjs";
 
+import { synxitValues } from "../../config.js";
+
 const translateArray = {
   en: { data: translationEN, stable: true },
   de: { data: translationDE, stable: true },
@@ -14,12 +16,21 @@ const translateArray = {
 };
 
 export function translate(key) {
-  const translateData = translateArray["en"];
-  return translateData["data"][key];
+  const translateData = translateArray["en"]["data"];
+
+  if (translateData["data"][key] == undefined) {
+    if (synxitValues[key] == undefined) {
+      return key;
+    } else {
+      return synxitValues[key];
+    }
+  } else {
+    return translateData["data"][key];
+  }
 }
 
 export function translateText(text) {
-  return text.replace(/{__synxit_translate_(.*?)}/g, (match, p1) => {
+  return text.replace(/{__synxit_(.*?)}/g, (match, p1) => {
     return translate(match);
   });
 }
