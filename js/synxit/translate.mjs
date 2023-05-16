@@ -1,5 +1,5 @@
-import { translation as translationEN } from "../../locals/en.mjs";
 import { translation as translationDE } from "../../locals/de.mjs";
+import { translation as translationEN } from "../../locals/en.mjs";
 import { translation as translationFR } from "../../locals/fr.mjs";
 
 import { translation as translationES } from "../../locals/es.mjs";

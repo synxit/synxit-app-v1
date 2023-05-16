@@ -1,5 +1,5 @@
-import { makeRequest } from "./utils.mjs";
 import { config } from "../../config.js";
+import { makeRequest } from "./utils.mjs";
 /**
  * Delete a file from the vfsc and the server
  * @param {string} path

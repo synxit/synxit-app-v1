@@ -1,10 +1,10 @@
-import { vfscListContent, vfscGetFile, vfscCreateFolder, vfscCreateFile, vfscDeleteFile } from "./vfsc.mjs";
-import { createFileList } from "./ui.mjs";
-import { encryptAes, decryptAes, importAESCryptoKey } from "./crypto.mjs";
-import { downloadURI, makeRequest } from "./utils.mjs";
+import { config } from "../../config.js";
+import { decryptAes, encryptAes, importAESCryptoKey } from "./crypto.mjs";
 import { telemetry } from "./telemetry.mjs";
 import { translate } from "./translate.mjs";
-import { config } from "../../config.js";
+import { createFileList } from "./ui.mjs";
+import { downloadURI, makeRequest } from "./utils.mjs";
+import { vfscCreateFile, vfscCreateFolder, vfscDeleteFile, vfscGetFile, vfscListContent } from "./vfsc.mjs";
 
 export function init() {
   function synxitFileAppCreateMenu() {
