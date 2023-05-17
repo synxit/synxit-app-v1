@@ -1,3 +1,5 @@
+import { config } from "../../config.js";
+
 export function makeRequest(url, data) {
   return new Promise(function (resolve, reject) {
     let xhr = new XMLHttpRequest();
@@ -20,6 +22,10 @@ export function makeRequest(url, data) {
     };
     xhr.send(data);
   });
+}
+
+export function getServerEndpoint() {
+  return config["api"];
 }
 
 export function time2String(time) {

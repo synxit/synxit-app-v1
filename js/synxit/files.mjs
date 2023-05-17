@@ -3,7 +3,7 @@ import { decryptAes, encryptAes, importAESCryptoKey } from "./crypto.mjs";
 import { telemetry } from "./telemetry.mjs";
 import { translate } from "./translate.mjs";
 import { createFileList } from "./ui.mjs";
-import { downloadURI, makeRequest } from "./utils.mjs";
+import { downloadURI, getServerEndpoint, makeRequest } from "./utils.mjs";
 import { vfscCreateFile, vfscCreateFolder, vfscDelete, vfscDeleteFile, vfscGetFile, vfscListContent } from "./vfsc.mjs";
 
 export function init() {
@@ -31,9 +31,11 @@ export function init() {
   window.addEventListener("click", hideFileAppMenu);
   window.document.querySelector("#synxit-file-app-create-menu-btn").addEventListener("click", synxitFileAppCreateMenu);
 
-  window.addEventListener("beforeunload", function (e) {
-    document.querySelector("#synxit-file-app-create-menu-btn").removeEventListener("click", synxitFileAppCreateMenu);
-    window.removeEventListener("click", hideFileAppMenu);
+  window.addEventListener("hashchange", function (e) {
+    if (!window.location.hash.startsWith("#/files")) {
+      document.querySelector("#synxit-file-app-create-menu-btn").removeEventListener("click", synxitFileAppCreateMenu);
+      window.removeEventListener("click", hideFileAppMenu);
+    }
   });
 
   document.getElementById("synxit-file-app-create-folder-btn").addEventListener("click", async () => {
@@ -219,7 +221,7 @@ async function decryptFileChunks(c, aesKey, callback) {
 }
 
 async function upload_file_data_chunk(file, chunk, content) {
-  let url = config["api"] + "api/files";
+  let url = getServerEndpoint() + "api/files";
   var data = JSON.stringify({
     function: "upload_file_chunk",
     session: localStorage.getItem("session"),
@@ -233,7 +235,7 @@ async function upload_file_data_chunk(file, chunk, content) {
 }
 
 async function get_file_data_chunk(file, chunk) {
-  let url = config["api"] + "api/files";
+  let url = getServerEndpoint() + "api/files";
   var data = JSON.stringify({
     function: "get_file_chunk",
     session: localStorage.getItem("session"),

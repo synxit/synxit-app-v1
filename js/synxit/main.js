@@ -1,11 +1,11 @@
-import { makeRequest } from "./utils.mjs";
-import { telemetry } from "./telemetry.mjs";
-import { initUI } from "./ui.mjs";
-import { init as filesInit, main as filesMain } from "./files.mjs";
-import { int as dashboardInt, main as dashboardMain } from "./dashboard.mjs";
 import { config } from "../../config.js";
-import { translateText, translateElement } from "./translate.mjs";
 import { addListener } from "./broadcast.mjs";
+import { int as dashboardInt, main as dashboardMain } from "./dashboard.mjs";
+import { init as filesInit, main as filesMain } from "./files.mjs";
+import { telemetry } from "./telemetry.mjs";
+import { translateElement, translateText } from "./translate.mjs";
+import { initUI } from "./ui.mjs";
+import { getServerEndpoint, isElectron, makeRequest } from "./utils.mjs";
 
 var _BackgroundServices = {
   currentApp: [],
@@ -16,7 +16,7 @@ var _SessionData = {};
 
 window.addEventListener("load", async () => {
   translateElement(document.body);
-  const session_data = await makeRequest(config["api"] + "api/session", JSON.stringify({ function: "get_session", session: localStorage.getItem("session") }));
+  const session_data = await makeRequest(getServerEndpoint() + "api/session", JSON.stringify({ function: "get_session", session: localStorage.getItem("session") }));
   if (session_data["success"]) {
     _SessionData = session_data["data"];
   } else {
@@ -106,6 +106,6 @@ function render_function_classes() {
     e.innerText = _SessionData["user"]["statusIcon"];
   });
   document.querySelectorAll(".user-avatar-data-value-me").forEach((e) => {
-    e.src = config["api"] + "avatar/" + _SessionData["user"]["id"];
+    e.src = getServerEndpoint() + "avatar/" + _SessionData["user"]["id"];
   });
 }
