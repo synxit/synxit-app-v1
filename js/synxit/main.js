@@ -20,13 +20,18 @@ window.addEventListener("load", async () => {
   if (session_data["success"]) {
     _SessionData = session_data["data"];
   } else {
-    document.body.innerHTML = "";
-    addListener("logged_in", () => {
-      window.location.reload();
-      window.focus();
-    });
-    window.open("login.html", "login", "menubar=0,frame=0,resizable=0,width=350,height=400");
-    return;
+    if (isElectron()) {
+      document.body.innerHTML = "";
+      addListener("logged_in", () => {
+        window.location.reload();
+        window.focus();
+      });
+      window.open("login.html", "login", "menubar=0,frame=0,width=350,height=400");
+      return;
+    } else {
+      window.location.href = "login.html";
+      return;
+    }
   }
   initUI();
   // For tabbing for checkboxes with labels
