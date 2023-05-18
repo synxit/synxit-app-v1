@@ -1,5 +1,5 @@
 export const config = {
-  api: "http://localhost/",
+  api: "https://my.synxit.de/",
 };
 export const synxitValues = {
   "{__synxit_var_version}": "v0.0.0",
