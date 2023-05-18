@@ -1,5 +1,7 @@
 /* HELPERS */
 
+import { downloadURI } from "./utils.mjs";
+
 function encode(data) {
   const encoder = new TextEncoder();
   return encoder.encode(data);
@@ -183,4 +185,30 @@ function deriveSecretKey(privateKey, publicKey) {
     false,
     ["encrypt", "decrypt"]
   );
+}
+
+export async function createKeyRings(loginPassword, backupPassword) {
+  const fileKeyRing = {
+    myKeys: {
+      mainKey: random_key(),
+    },
+    sharedKeys: {},
+  };
+  const keyRingPassword = random_key();
+  const loginKeyRing = exportPBKDF2(keyRingPassword, loginPassword);
+  var backupKeyRing;
+  if (backupPassword != undefined) {
+    backupKeyRing = { encrypted: true, key: await exportPBKDF2(keyRingPassword, backupPassword) };
+  } else {
+    backupKeyRing = { encrypted: false, key: keyRingPassword };
+  }
+  const keyRingData = {
+    fileKeyRing: fileKeyRing,
+  };
+
+  const salt = window.crypto.getRandomValues(new Uint8Array(16));
+  const hash = await sha512(salt + loginPassword);
+
+  const keyRing = await exportPBKDF2(keyRingData, loginPassword);
+  downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupKeyRing)), "synxit-recovery.json");
 }
