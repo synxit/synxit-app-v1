@@ -107,3 +107,8 @@ export function isElectron() {
 
   return false;
 }
+
+export function delete_local_storage() {
+  localStorage.clear();
+  sessionStorage.clear();
+}

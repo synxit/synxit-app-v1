@@ -47,7 +47,7 @@ async function challenge_result(out) {
     if (out["data"]["require_2FA"]) {
       // require 2FA
     } else {
-      console.log(await importPBKDF2(JSON.stringify(out["data"]["privateKeyRing"]["mainKeyRing"]), password));
+      // console.log(await importPBKDF2(JSON.stringify(out["data"]["privateKeyRing"]["mainKeyRing"]), password));
       // Login successful - redirect to dashboard
 
       if (isElectron()) {
