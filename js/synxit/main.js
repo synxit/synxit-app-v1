@@ -26,7 +26,7 @@ window.addEventListener("load", async () => {
         window.location.reload();
         window.focus();
       });
-      window.open("login.html", "login", "menubar=0,frame=0,width=350,height=400");
+      window.open("login.html", "login", "menubar=0,frame=0,width=360,height=400");
       return;
     } else {
       window.location.href = "login.html";
