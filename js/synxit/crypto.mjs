@@ -233,6 +233,7 @@ export async function createKeyRings(loginPassword, backupPassword) {
   console.log(JSON.stringify(userKeyring));
 
   downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupKeyRing)), "synxit-recovery.json");
+  return { userKeyring: userKeyring, authData: authData };
 }
 
 async function decryptKeyring(keyRing, password) {
