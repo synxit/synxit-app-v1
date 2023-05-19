@@ -13,7 +13,7 @@ document.querySelector("form").addEventListener("submit", (e) => {
 });
 
 async function validateChallenge(hash, callback = challenge_result) {
-  const out = await makeRequest(getServerEndpoint() + "/api/auth", JSON.stringify({ function: "validate_challenge", data: { challenge: hash }, session: localStorage.getItem("session") }));
+  const out = await makeRequest(getServerEndpoint() + "api/auth", JSON.stringify({ function: "validate_challenge", data: { challenge: hash }, session: localStorage.getItem("session") }));
   if (out["success"]) {
     telemetry("server", "success", "Challenge verified");
   } else {
@@ -24,7 +24,7 @@ async function validateChallenge(hash, callback = challenge_result) {
 
 function validate_totp(totp, callback = challenge_result) {
   let xhr = new XMLHttpRequest();
-  let url = getServerEndpoint() + "/api/auth";
+  let url = getServerEndpoint() + "api/auth";
   xhr.open("POST", url, true);
   xhr.setRequestHeader("Content-Type", "application/json");
   xhr.onreadystatechange = function () {
@@ -68,7 +68,7 @@ async function challenge_result(out) {
 }
 
 async function getChallenge(user, pass) {
-  const out = await makeRequest(getServerEndpoint() + "/api/auth", JSON.stringify({ function: "get_challenge", data: { user: user }, session: localStorage.getItem("session") }));
+  const out = await makeRequest(getServerEndpoint() + "api/auth", JSON.stringify({ function: "get_challenge", data: { user: user }, session: localStorage.getItem("session") }));
   if (out["success"]) {
     telemetry("server", "debug", "Challenge generated");
     telemetry("client", "debug", "Challenge received");

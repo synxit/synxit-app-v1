@@ -407,7 +407,7 @@ export function initUI() {
     }
   });
   document.querySelector("#synxit-menu-logout").addEventListener("click", async (e) => {
-    await makeRequest(getServerEndpoint() + "/api/session", JSON.stringify({ function: "destroy_session", session: localStorage.getItem("session") }));
+    await makeRequest(getServerEndpoint() + "api/session", JSON.stringify({ function: "destroy_session", session: localStorage.getItem("session") }));
     delete_local_storage();
     window.location.reload();
   });
