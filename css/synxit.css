@@ -224,6 +224,17 @@ a {
   background: var(--background-hover);
 }
 
+#synxit-main-overlay-login {
+  display: block;
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  background: var(--background);
+  z-index: 100;
+}
+
 .synxit-file-topbar>img {
   padding: 2.5px;
   height: 25px;

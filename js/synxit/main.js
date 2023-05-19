@@ -1,4 +1,3 @@
-import { config } from "../../config.js";
 import { addListener } from "./broadcast.mjs";
 import { int as dashboardInt, main as dashboardMain } from "./dashboard.mjs";
 import { init as filesInit, main as filesMain } from "./files.mjs";
@@ -14,24 +13,18 @@ var _BackgroundServices = {
 
 var _SessionData = {};
 
+if (localStorage.getItem("session") == null) {
+  login();
+}
+
 window.addEventListener("load", async () => {
   translateElement(document.body);
   const session_data = await makeRequest(getServerEndpoint() + "api/session", JSON.stringify({ function: "get_session", session: localStorage.getItem("session") }));
   if (session_data["success"]) {
     _SessionData = session_data["data"];
+    document.getElementById("synxit-main-overlay-login").remove();
   } else {
-    if (isElectron()) {
-      document.body.innerHTML = "";
-      addListener("logged_in", () => {
-        window.location.reload();
-        window.focus();
-      });
-      window.open("login.html", "login", "menubar=0,frame=0,width=360,height=400");
-      return;
-    } else {
-      window.location.href = "login.html";
-      return;
-    }
+    login();
   }
   initUI();
   // For tabbing for checkboxes with labels
@@ -113,4 +106,19 @@ function render_function_classes() {
   document.querySelectorAll(".user-avatar-data-value-me").forEach((e) => {
     e.src = getServerEndpoint() + "avatar/" + _SessionData["user"]["id"];
   });
+}
+
+function login() {
+  if (isElectron()) {
+    document.body.innerHTML = "";
+    addListener("logged_in", () => {
+      window.location.reload();
+      window.focus();
+    });
+    window.open("login.html", "login", "menubar=0,frame=0,width=360,height=400");
+    return;
+  } else {
+    window.location.href = "login.html";
+    return;
+  }
 }
