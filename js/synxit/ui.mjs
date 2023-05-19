@@ -1,3 +1,5 @@
+import { delete_local_storage, makeRequest } from "./utils.mjs";
+
 class select {
   createChat(a, options) {
     if (this.element.contains(this.element.querySelector(".synxit-chat-container"))) {
@@ -404,8 +406,10 @@ export function initUI() {
       document.querySelector("#synxit-search-menu").style.display = "block";
     }
   });
-  document.querySelector("#synxit-menu-logout").addEventListener("click", (e) => {
-    window.location.href = "/?logout";
+  document.querySelector("#synxit-menu-logout").addEventListener("click", async (e) => {
+    await makeRequest(getServerEndpoint() + "/api/session", JSON.stringify({ function: "destroy_session", session: localStorage.getItem("session") }));
+    delete_local_storage();
+    window.location.reload();
   });
   window.addEventListener("click", (e) => {
     if (!e.target.matches("#header-search") && !document.querySelector("#synxit-search-menu").contains(e.target)) {
