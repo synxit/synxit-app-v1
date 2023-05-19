@@ -213,7 +213,7 @@ export async function createKeyRings(loginPassword, backupPassword) {
     fileKeyRing: fileKeyRing,
   };
 
-  const salt = window.crypto.getRandomValues(new Uint8Array(16));
+  const salt = buf2hex(window.crypto.getRandomValues(new Uint8Array(16)));
   const hash = await sha512(salt + loginPassword);
 
   const keyRing = await exportPBKDF2(JSON.stringify(keyRingData), keyRingPassword);
@@ -232,7 +232,7 @@ export async function createKeyRings(loginPassword, backupPassword) {
 
   console.log(JSON.stringify(userKeyring));
 
-  downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupKeyRing)), "synxit-recovery.json");
+  //downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupKeyRing)), "synxit-recovery.json");
   return { userKeyring: userKeyring, authData: authData };
 }
 

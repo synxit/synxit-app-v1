@@ -7,7 +7,11 @@ function int() {
   setupKey = hashDecoded["setup_key"];
   user = hashDecoded["user"];
 
-  document.getElementById("setup-button").addEventListener("click", setup);
+  document.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    setup();
+  });
+  console.log(user, setupKey);
 }
 
 window.addEventListener("load", int);
@@ -19,10 +23,10 @@ async function setup() {
     alert("Passwords do not match");
     return;
   }
-  const out = createKeyRings(password);
+  const out = await createKeyRings(password);
   const keyRing = out["userKeyring"];
   const authData = out["authData"];
-  makeRequest(getServerEndpoint() + "/api/auth", JSON.stringify({ function: "setup", data: { user: user, setup_key: setupKey, keyRing: keyRing, authData: authData } }));
+  await makeRequest(getServerEndpoint() + "api/auth", JSON.stringify({ function: "setup_user", data: { user: user, setup_key: setupKey, keyRing: keyRing, authData: authData } }));
   alert("Setup complete");
   window.location.href = "login.html";
 }
