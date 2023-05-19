@@ -23,4 +23,6 @@ async function setup() {
   const keyRing = out["userKeyring"];
   const authData = out["authData"];
   makeRequest(getServerEndpoint() + "/api/auth", JSON.stringify({ function: "setup", data: { user: user, setup_key: setupKey, keyRing: keyRing, authData: authData } }));
+  alert("Setup complete");
+  window.location.href = "login.html";
 }
