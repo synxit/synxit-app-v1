@@ -1,4 +1,4 @@
-import { delete_local_storage, makeRequest } from "./utils.mjs";
+import { delete_local_storage, makeRequest, getServerEndpoint } from "./utils.mjs";
 
 class select {
   createChat(a, options) {
