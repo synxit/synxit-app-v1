@@ -344,6 +344,7 @@ function createModal(a, template = document.createElement("div")) {
   modal_box.appendChild(modal_topBar);
   modal_box.appendChild(modal_body);
   modal_element.appendChild(modal_box);
+  document.body.appendChild(modal_element);
 }
 
 function showNotification(title, type, content, callback, timeout) {
