@@ -52,7 +52,7 @@ export function init() {
   });
 
   document.querySelector("input[type=file]").addEventListener("change", async (e) =>
-    uploadFilesToFileChunks(e, await importAESCryptoKey("26cc700396b6260a6024450b765c0c6c10efb9c7f3b049e60b5f0cfc7bb42754"), async (x) => {
+    uploadFilesToFileChunks(e, await importAESCryptoKey(JSON.parse(localStorage.keyRing).fileKeyRing.myKeys.mainKey), async (x) => {
       const file_id = Date.now();
       await vfscDeleteFile(window.location.hash.split("#/files")[1] + e.target.files[0].name);
       var c = [];
@@ -88,7 +88,7 @@ export async function main(hash) {
   } else {
     const vfscFileInfo = await vfscGetFile(decodeURIComponent(currentPath));
     try {
-      load_file_vfsc(vfscFileInfo["id"], "26cc700396b6260a6024450b765c0c6c10efb9c7f3b049e60b5f0cfc7bb42754", vfscFileInfo["size"]);
+      load_file_vfsc(vfscFileInfo["id"], JSON.parse(localStorage.keyRing).fileKeyRing.myKeys.mainKey, vfscFileInfo["size"]);
     } catch (e) {
       telemetry("client", "error", "Error while loading file:\n" + e);
       location.hash = "#/files/";

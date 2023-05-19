@@ -247,8 +247,8 @@ async function decryptKeyring(keyRing, password) {
  * @returns {boolean}
  */
 export async function loginKeyRing(keyRing, password) {
-  const keyRingPassword = await decryptKeyring(keyRing["loginKeyRing"], password);
-  const keyRingData = await decryptKeyring(keyRing["keyRing"], keyRingPassword);
+  const keyRingPassword = await decryptKeyring(JSON.stringify(keyRing["loginKeyRing"]), password);
+  const keyRingData = await decryptKeyring(JSON.stringify(keyRing["keyRing"]), keyRingPassword);
   localStorage.setItem("keyRing", keyRingData);
   localStorage.setItem("keyRingPassword", keyRingPassword);
   return true;

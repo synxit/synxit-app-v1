@@ -47,7 +47,7 @@ async function challenge_result(out) {
     if (out["data"]["require_2FA"]) {
       // require 2FA
     } else {
-      await loginKeyRing(out["data"]["keyRing"], password);
+      await loginKeyRing(out["data"]["privateKeyRing"], password);
       // Login successful - redirect to dashboard
 
       if (isElectron()) {
