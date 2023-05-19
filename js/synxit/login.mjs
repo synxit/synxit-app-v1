@@ -1,7 +1,7 @@
 import { broadcast } from "./broadcast.mjs";
 import { isElectron, makeRequest, getServerEndpoint } from "./utils.mjs";
 import { telemetry } from "./telemetry.mjs";
-import { sha512, importPBKDF2 } from "./crypto.mjs";
+import { sha512, importPBKDF2, loginKeyRing } from "./crypto.mjs";
 import { translate } from "./translate.mjs";
 var username = "victim";
 var password = "1234";
@@ -47,7 +47,7 @@ async function challenge_result(out) {
     if (out["data"]["require_2FA"]) {
       // require 2FA
     } else {
-      // console.log(await importPBKDF2(JSON.stringify(out["data"]["privateKeyRing"]["mainKeyRing"]), password));
+      await loginKeyRing(out["data"]["keyRing"], password);
       // Login successful - redirect to dashboard
 
       if (isElectron()) {

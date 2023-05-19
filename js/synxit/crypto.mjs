@@ -59,6 +59,13 @@ export async function importAESCryptoKey(key) {
   return await window.crypto.subtle.importKey("raw", hex2buf(key), "AES-GCM", false, ["encrypt", "decrypt"]);
 }
 
+/**
+ * Encrypt data with AES-GCM
+ * @param {string} data
+ * @param {CryptoKey|string} key
+ * @returns
+ */
+
 export async function encryptAes(data, key) {
   if (!key instanceof CryptoKey) {
     key = importAESCryptoKey(key);
@@ -77,7 +84,7 @@ export async function encryptAes(data, key) {
 }
 
 /**
- *
+ * Decrypt data with AES-GCM
  * @param {Object} data
  * @param {CryptoKey|string} key
  * @returns
@@ -195,7 +202,7 @@ export async function createKeyRings(loginPassword, backupPassword) {
     sharedKeys: {},
   };
   const keyRingPassword = random_key();
-  const loginKeyRing = exportPBKDF2(keyRingPassword, loginPassword);
+  const loginKeyRing = await exportPBKDF2(keyRingPassword, loginPassword);
   var backupKeyRing;
   if (backupPassword != undefined) {
     backupKeyRing = { encrypted: true, key: await exportPBKDF2(keyRingPassword, backupPassword) };
@@ -209,6 +216,39 @@ export async function createKeyRings(loginPassword, backupPassword) {
   const salt = window.crypto.getRandomValues(new Uint8Array(16));
   const hash = await sha512(salt + loginPassword);
 
-  const keyRing = await exportPBKDF2(keyRingData, loginPassword);
+  const keyRing = await exportPBKDF2(JSON.stringify(keyRingData), keyRingPassword);
+  // save key on server
+  const userKeyring = {
+    keyRing: keyRing,
+    loginKeyRing: loginKeyRing,
+  };
+
+  const authData = {
+    salt: salt,
+    hash: hash,
+    require_2FA: false,
+    totp_secret: "",
+  };
+
+  console.log(JSON.stringify(userKeyring));
+
   downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupKeyRing)), "synxit-recovery.json");
+}
+
+async function decryptKeyring(keyRing, password) {
+  return await importPBKDF2(keyRing, password);
+}
+
+/**
+ * Unlock the main KeyRing
+ * @param {string} keyRing
+ * @param {string} password
+ * @returns {boolean}
+ */
+export async function loginKeyRing(keyRing, password) {
+  const keyRingPassword = await decryptKeyring(keyRing["loginKeyRing"], password);
+  const keyRingData = await decryptKeyring(keyRing["keyRing"], keyRingPassword);
+  localStorage.setItem("keyRing", keyRingData);
+  localStorage.setItem("keyRingPassword", keyRingPassword);
+  return true;
 }
