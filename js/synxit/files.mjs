@@ -151,7 +151,7 @@ async function update_file_list(currentpath) {
   };
   document.getElementById("synxit-file-app-main-list").innerHTML = "";
   if (flist.length == 0) {
-    document.getElementById("synxit-file-app-main-list").innerText = translate("{__synxit_translate_no_files}");
+    document.getElementById("synxit-file-app-main-list").innerHTML = "<div style='text-align: center; padding: 20px'>" + translate("{__synxit_translate_files_no_files_exist}") + "</div>";
   } else {
     createFileList(document.getElementById("synxit-file-app-main-list"), flist, options);
   }
