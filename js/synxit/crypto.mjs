@@ -236,6 +236,15 @@ export async function createKeyRings(loginPassword, backupPassword) {
   return { userKeyring: userKeyring, authData: authData };
 }
 
+/**
+ * Download the synxit recovery key
+ * @returns {void}
+ */
+
+export function downloadSynxitRecoveryKey() {
+  downloadURI("data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ encrypted: false, key: localStorage.getItem("keyRingPassword") })), "synxit-recovery.json");
+}
+
 async function decryptKeyring(keyRing, password) {
   return await importPBKDF2(keyRing, password);
 }
