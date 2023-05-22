@@ -66,6 +66,7 @@ a {
   overflow: hidden;
   display: flex;
   flex-flow: column;
+  color: var(--text-color);
 }
 
 .qrcode>img:not(.synxit-qr-icon) {
@@ -129,6 +130,10 @@ a {
   border-radius: 2.5px;
   height: 100%;
   background: #FF9100;
+}
+
+.max-width-300 {
+  max-width: 300px;
 }
 
 .synxit-progress-bar.success>.synxit-progress {
@@ -732,6 +737,38 @@ input[readonly="true"] {
   left: 0;
 }
 
+button.synxit-button {
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  height: 40px;
+  line-height: 40px;
+  width: max-content;
+  font-size: 16px;
+  border-radius: var(--round);
+  margin: 5px;
+  padding: 0 20px;
+  transition: var(--transition);
+}
+
+button.synxit-button.solid {
+  background: var(--primary-color);
+  border: none;
+}
+
+button.synxit-button.outline {
+  background: none;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  height: 44px;
+}
+
+.setting-headline {
+  font-size: 24px;
+  color: var(--text-color);
+  margin: 10px;
+}
+
 button.synxit-login-button {
   cursor: pointer;
   background: #ff9100;
@@ -749,7 +786,8 @@ button.synxit-login-button {
   transition: 0.2s;
 }
 
-button.synxit-login-button:hover {
+button.synxit-login-button:hover,
+button.synxit-button:hover {
   opacity: 0.8;
 }
 
