@@ -27,6 +27,8 @@ export const translation = {
     "{__synxit_translate_dummy}": "Dummy Text",
     "{__synxit_translate_email_address}": "Email address",
     "{__synxit_translate_files_create_folder}": "Create folder",
+    "{__synxit_translate_files_folder_name}": "Foldername",
+    "{__synxit_translate_files_no_files_exist}": "No files exist",
     "{__synxit_translate_files_upload}": "Upload files",
     "{__synxit_translate_forgot_password}": "Forgot Password?",
     "{__synxit_translate_go_back}": "Go back",
