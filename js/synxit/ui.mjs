@@ -378,7 +378,7 @@ function showNotification(title, type, content, callback, timeout) {
 
 function show_settings() {
   createModal("Einstellungen", document.getElementById("synxit-settings-template"));
-  document.querySelectorAll("#synxit-download-recovery-key").forEach((e) => {
+  document.querySelectorAll(".synxit-download-recovery-key").forEach((e) => {
     e.addEventListener("click", () => {
       downloadSynxitRecoveryKey();
     });
