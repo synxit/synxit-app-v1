@@ -9,7 +9,7 @@ import { vfscCreateFile, vfscCreateFolder, vfscDelete, vfscDeleteFile, vfscGetFi
 export function init() {
   function synxitFileAppCreateMenu() {
     if (document.querySelector("#synxit-file-app-create-menu").style.display == "block") {
-      document.getElementById("#synxit-file-app-create-menu").style.display = "none";
+      document.getElementById("synxit-file-app-create-menu").style.display = "none";
     } else {
       document.getElementById("synxit-file-app-create-menu").style.display = "block";
     }
