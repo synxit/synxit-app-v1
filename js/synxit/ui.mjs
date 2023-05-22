@@ -1,3 +1,4 @@
+import { downloadSynxitRecoveryKey } from "./crypto.mjs";
 import { delete_local_storage, makeRequest, getServerEndpoint } from "./utils.mjs";
 
 class select {
@@ -377,6 +378,11 @@ function showNotification(title, type, content, callback, timeout) {
 
 function show_settings() {
   createModal("Einstellungen", document.getElementById("synxit-settings-template"));
+  document.querySelectorAll("#synxit-download-recovery-key").forEach((e) => {
+    e.addEventListener("click", () => {
+      downloadSynxitRecoveryKey();
+    });
+  });
 }
 
 export function initUI() {
