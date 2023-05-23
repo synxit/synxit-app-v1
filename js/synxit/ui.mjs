@@ -383,6 +383,16 @@ function show_settings() {
       downloadSynxitRecoveryKey();
     });
   });
+
+  document.querySelectorAll(".synxit-dropbtn").forEach((e) => {
+    e.addEventListener("click", () => {
+      toggleDropdown(e);
+    });
+  });
+}
+
+function toggleDropdown(element) {
+  element.parentElement.querySelector(".synxit-dropdown-content").classList.toggle("synxit-dropdown-show");
 }
 
 export function initUI() {
@@ -391,6 +401,18 @@ export function initUI() {
       document.querySelector("#synxit-header-menu").style.display = "none";
     }
   });
+  window.onclick = function (event) {
+    if (!event.target.matches(".synxit-dropbtn")) {
+      var dropdowns = document.getElementsByClassName("synxit-dropdown-content");
+      var i;
+      for (i = 0; i < dropdowns.length; i++) {
+        var openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains("synxit-dropdown-show")) {
+          openDropdown.classList.remove("synxit-dropdown-show");
+        }
+      }
+    }
+  };
   document.querySelector("#header-user-avatar").addEventListener("click", (e) => {
     if (document.querySelector("#synxit-header-menu").style.display == "block") {
       document.querySelector("#synxit-header-menu").style.display = "none";
