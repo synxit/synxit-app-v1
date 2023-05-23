@@ -173,7 +173,41 @@ a {
   width: 100vw;
   overflow: hidden;
   animation: AnimateBG 20s ease infinite;
+}
 
+.synxit-dropdown {
+  margin: 0 5px;
+  position: relative;
+  display: inline-block;
+}
+
+.synxit-dropdown-content {
+  margin: 0px;
+  padding: 0;
+  list-style: none;
+  display: none;
+  position: absolute;
+  background-color: var(--secondary-background);
+  min-width: 160px;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  z-index: 1;
+  border-radius: var(--round);
+}
+
+.synxit-dropdown-content li {
+  padding: 5px 10px;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+}
+
+.synxit-dropdown-content li:hover {
+  background-color: var(--background-hover);
+}
+
+.synxit-dropdown-show {
+  display: block;
 }
 
 @keyframes AnimateBG {
