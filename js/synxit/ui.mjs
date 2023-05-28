@@ -1,4 +1,5 @@
 import { downloadSynxitRecoveryKey } from "./crypto.mjs";
+import { translateElement } from "./translate.mjs";
 import { delete_local_storage, makeRequest, getServerEndpoint } from "./utils.mjs";
 
 class select {
@@ -387,6 +388,12 @@ function show_settings() {
   document.querySelectorAll(".synxit-dropbtn").forEach((e) => {
     e.addEventListener("click", () => {
       toggleDropdown(e);
+    });
+  });
+
+  document.querySelectorAll(".select-language-dropdown-entry").forEach((element) => {
+    element.addEventListener("click", () => {
+      localStorage.setItem("lang", element.dataset.language);
     });
   });
 }
