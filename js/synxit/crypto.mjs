@@ -262,3 +262,27 @@ export async function loginKeyRing(keyRing, password) {
   localStorage.setItem("keyRingPassword", keyRingPassword);
   return true;
 }
+
+/**
+ * Generate a new ECDSA key pair
+ * @returns {boolean} success
+ */
+export async function generateECDSAKeyPair() {
+  const key = await window.crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-521" }, true, ["sign", "verify"]);
+  const publicKeySpki = await window.crypto.subtle.exportKey("spki", key.publicKey);
+  const privateKey = await window.crypto.subtle.exportKey("jwk", key.privateKey);
+  const publicKey = await window.crypto.subtle.exportKey("jwk", key.publicKey);
+  return { publicKey: publicKey, privateKey: privateKey, publicKeySpki: publicKeySpki };
+}
+
+/**
+ *
+ * @param {string} data
+ * @param {string} privateKey
+ * @returns {string} signature
+ */
+export async function signECDSA(data, privateKey) {
+  const key = await importJwkCryptoKey(privateKey, "ECDSA", ["sign"]);
+  const signature = await window.crypto.subtle.sign({ name: "ECDSA", hash: "SHA-512" }, key, encode(data));
+  return buf2hex(signature);
+}
