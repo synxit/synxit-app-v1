@@ -1,6 +1,6 @@
 export const config = {
   // The URL of the synxit API
-  api: "/",
+  api: "https://my.synxit.de/",
   // the default language
   defaultLang: "en",
 };

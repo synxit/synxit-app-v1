@@ -25,7 +25,7 @@ export function makeRequest(url, data) {
 }
 
 export function getServerEndpoint() {
-  return config["api"];
+  return localStorage.getItem("server_endpoint");
 }
 
 export function time2String(time) {

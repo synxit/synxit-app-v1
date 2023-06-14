@@ -3,12 +3,24 @@ import { isElectron, makeRequest, getServerEndpoint } from "./utils.mjs";
 import { telemetry } from "./telemetry.mjs";
 import { sha512, importPBKDF2, loginKeyRing } from "./crypto.mjs";
 import { translate } from "./translate.mjs";
-var username = "victim";
-var password = "1234";
+import { config } from "../../config.js";
+var username = "";
+var password = "";
+
+window.addEventListener("load", () => {
+  document.querySelector("#synxit-login-server-value").placeholder = config.api;
+});
+
 document.querySelector("form").addEventListener("submit", (e) => {
   e.preventDefault();
   username = document.querySelector("#username").value;
   password = document.querySelector("#password").value;
+  const server_endpoint = document.querySelector("#synxit-login-server-value").value;
+  if (server_endpoint != "") {
+    localStorage.setItem("server_endpoint", server_endpoint);
+  } else {
+    localStorage.setItem("server_endpoint", config.api);
+  }
   getChallenge(username, password);
 });
 
