@@ -3,7 +3,22 @@
     "short_name": "synxit",
     "start_url": "/",
     "display": "standalone",
+    "display_override": [
+        "window-controls-overlay"
+    ],
     "background_color": "#181818",
+    "theme_color": "#FF9100",
+    "orientation": "portrait",
+    "shortcuts": [
+        {
+            "name": "Dashboard",
+            "url": "/#/dashboard"
+        },
+        {
+            "name": "Files",
+            "url": "/#/files"
+        }
+    ],
     "description": "a synxit client to connect to the synxit server",
     "icons": [
         {
