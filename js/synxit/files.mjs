@@ -51,6 +51,37 @@ export function init() {
     await update_file_list(currentPath);
   });
 
+  vfscListContent("/").then((x) => {
+    var flist = [];
+    for (let i = 0; i < x.length; i++) {
+      const element = x[i];
+      var icon = "img/folder.svg";
+      if (!x[i]["file"]) {
+        flist.push({
+          text: element["name"],
+          icon: icon,
+          click: () => {
+            var link = "#/files/" + element["name"] + "/";
+            window.location.hash = link;
+          },
+        });
+      }
+    }
+
+    //Right Click Menu Options
+    var options = {
+      icon: true,
+      contextMenu: false,
+      contextMenuHandler: [],
+    };
+    document.getElementById("synxit-left-bar").innerHTML = "";
+    if (flist.length == 0) {
+      document.getElementById("synxit-file-app-main-list").innerHTML = "";
+    } else {
+      createFileList(document.getElementById("synxit-left-bar"), flist, options);
+    }
+  });
+
   document.querySelector("input[type=file]").addEventListener("change", async (e) =>
     uploadFilesToFileChunks(e, await importAESCryptoKey(JSON.parse(localStorage.keyRing).fileKeyRing.myKeys.mainKey), async (x) => {
       const file_id = Date.now();

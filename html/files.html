@@ -1,5 +1,5 @@
 <div class="synxit-page">
-    <div style="width: 60px; border-right: 1px solid var(--border-color);" class="mobile-hide">
+    <div style="width: 300px; border-right: 1px solid var(--border-color);" id="synxit-left-bar" class="mobile-hide">
 
     </div>
     <div class="synxit-file-main-page">
@@ -13,8 +13,10 @@
                         </div>
                     </div>
                     <div style="display: none" id="synxit-file-app-create-folder-input">
-                        <input type="text" id="synxit-file-app-create-folder-value" class="synxit-new-folder-name" placeholder="{__synxit_translate_files_folder_name}" />
-                        <img src="img/sub_dir.svg" id="synxit-file-app-create-folder-apply" height="20px" style="padding:5px; padding-left: 0px;">
+                        <input type="text" id="synxit-file-app-create-folder-value" class="synxit-new-folder-name"
+                            placeholder="{__synxit_translate_files_folder_name}" />
+                        <img src="img/sub_dir.svg" id="synxit-file-app-create-folder-apply" height="20px"
+                            style="padding:5px; padding-left: 0px;">
                     </div>
                 </div>
                 <div>
@@ -27,16 +29,18 @@
                     </label>
                 </div>
             </div>
-            <img src="img/create.svg" id="synxit-file-app-create-menu-btn" /> <a href="#/files/"><img src="img/home.svg" height="30px"></a>
+            <img src="img/create.svg" id="synxit-file-app-create-menu-btn" /> <a href="#/files/"><img src="img/home.svg"
+                    height="30px"></a>
             <div id="file-top-bar-path">
 
             </div>
         </div>
         <div style="display: flex; height: 100%">
-            <div id="synxit-file-app-main-list" style="height: calc(100% - 51px); width: calc(100% - 31px)" class="overflow-auto"></div>
+            <div id="synxit-file-app-main-list" style="height: calc(100% - 51px); width: calc(100% - 31px)"
+                class="overflow-auto"></div>
             <div style="width: 350px;border-left: 1px solid var(--border-color)">
                 <!-- example right side bar content-->
-                <div class="mobile-hide synxit-file-right-bar" style="height: 100%">
+                <div class="mobile-hide synxit-file-right-bar" style="height: 100%; display: none;">
                     <div>
                         <img src=" img/folder.svg" height="80px" style="padding: 10px ">
                     </div>

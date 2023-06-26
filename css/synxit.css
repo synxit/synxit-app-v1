@@ -514,7 +514,6 @@ input[readonly="true"] {
   display: flex;
   width: 100vw;
   position: relative;
-  transition: var(--transition);
 }
 
 #synxit-header>div {
