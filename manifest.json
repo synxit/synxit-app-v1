@@ -7,7 +7,7 @@
         "window-controls-overlay"
     ],
     "background_color": "#181818",
-    "theme_color": "#FF9100",
+    "theme_color": "#181818",
     "orientation": "portrait",
     "shortcuts": [
         {
