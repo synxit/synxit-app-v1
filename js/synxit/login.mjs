@@ -66,7 +66,7 @@ async function challenge_result(out) {
         broadcast("logged_in", true);
         window.close();
       } else {
-        window.location.href = "index.html";
+        window.location.href = "./";
       }
     }
   } else {
