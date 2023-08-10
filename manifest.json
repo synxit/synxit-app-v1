@@ -22,7 +22,7 @@
     "description": "a synxit client to connect to the synxit server",
     "icons": [
         {
-            "src": "img/icons.svg",
+            "src": "/img/icon.svg",
             "sizes": "48x48 72x72 96x96 128x128 256x256 512x512",
             "type": "image/svg+xml",
             "purpose": "any"
