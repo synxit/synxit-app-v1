@@ -268,11 +268,11 @@ export async function loginKeyRing(keyRing, password) {
  * @returns {boolean} success
  */
 export async function generateECDSAKeyPair() {
-  const key = await window.crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-521" }, true, ["sign", "verify"]);
+  const key = await window.crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-384" }, true, ["sign", "verify"]);
   const publicKeySpki = await window.crypto.subtle.exportKey("spki", key.publicKey);
   const privateKey = await window.crypto.subtle.exportKey("jwk", key.privateKey);
   const publicKey = await window.crypto.subtle.exportKey("jwk", key.publicKey);
-  return { publicKey: publicKey, privateKey: privateKey, publicKeySpki: publicKeySpki };
+  return { publicKey: publicKey, privateKey: privateKey, publicKeySpkiHex: buf2hex(publicKeySpki) };
 }
 
 /**
