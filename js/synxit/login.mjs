@@ -1,7 +1,7 @@
 import { broadcast } from "./broadcast.mjs";
 import { isElectron, makeRequest, getServerEndpoint } from "./utils.mjs";
 import { telemetry } from "./telemetry.mjs";
-import { sha512, importPBKDF2, loginKeyRing } from "./crypto.mjs";
+import { sha512, importPBKDF2, loginKeyRing } from "./../synxit-api/crypto.mjs";
 import { translate } from "./translate.mjs";
 import { config } from "../../config.js";
 var username = "";

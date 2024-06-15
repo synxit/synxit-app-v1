@@ -1,8 +1,8 @@
 import { translate } from "./translate.mjs";
 import { createFileList } from "./ui.mjs";
-import { vfscListContent, vfscDelete } from "./vfsc.mjs";
+import { listFolderContent } from "../synxit-api/index.mjs";
 
-export function int() {}
+export function int() { }
 export function main(hash) {
   updateDashboardFileList();
   updateDashboardGreeting();
@@ -14,7 +14,7 @@ function updateDashboardGreeting() {
 }
 async function updateDashboardFileList() {
   const currentpath = "/";
-  var folderContent = await vfscListContent(currentpath);
+  var folderContent = await listFolderContent(currentpath);
   var flist = [];
   for (let i = 0; i < folderContent.length; i++) {
     const element = folderContent[i];

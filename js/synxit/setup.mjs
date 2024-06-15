@@ -1,4 +1,4 @@
-import { createKeyRings } from "./crypto.mjs";
+import { createKeyRings } from "./../synxit-api/crypto.mjs";
 import { getServerEndpoint, makeRequest } from "./utils.mjs";
 var user, setupKey;
 function int() {

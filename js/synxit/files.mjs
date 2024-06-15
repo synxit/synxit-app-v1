@@ -1,10 +1,8 @@
-import { config } from "../../config.js";
-import { decryptAes, encryptAes, importAESCryptoKey } from "./crypto.mjs";
 import { telemetry } from "./telemetry.mjs";
 import { translate } from "./translate.mjs";
 import { createFileList } from "./ui.mjs";
-import { downloadURI, getServerEndpoint, makeRequest } from "./utils.mjs";
-import { vfscCreateFile, vfscCreateFolder, vfscDelete, vfscDeleteFile, vfscGetFile, vfscListContent } from "./vfsc.mjs";
+import { downloadURI } from "./utils.mjs";
+import { newFile, newFolder, listFolderContent, getFile, deletePath } from "./../synxit-api/index.mjs";
 
 export function init() {
   function synxitFileAppCreateMenu() {
@@ -46,12 +44,12 @@ export function init() {
 
   document.getElementById("synxit-file-app-create-folder-apply").addEventListener("click", async () => {
     var currentPath = window.location.hash.split("#/files")[1];
-    await vfscCreateFolder(currentPath, document.getElementById("synxit-file-app-create-folder-value").value);
+    await newFolder(currentPath, document.getElementById("synxit-file-app-create-folder-value").value);
     resetFileAppMenu();
     await update_file_list(currentPath);
   });
 
-  vfscListContent("/").then((x) => {
+  listFolderContent("/").then((x) => {
     var flist = [];
     for (let i = 0; i < x.length; i++) {
       const element = x[i];
@@ -82,29 +80,17 @@ export function init() {
     }
   });
 
-  document.querySelector("input[type=file]").addEventListener("change", async (e) =>
-    uploadFilesToFileChunks(e, await importAESCryptoKey(JSON.parse(localStorage.keyRing).fileKeyRing.myKeys.mainKey), async (x) => {
-      const file_id = Date.now();
-      await vfscDeleteFile(window.location.hash.split("#/files")[1] + e.target.files[0].name);
-      var c = [];
-      var k = 0;
-      document.getElementById("synxit-file-app-create-menu").style.display = "none";
-      for (let i = 0; i < x.length; i++) {
-        c.push(x[i]);
-        if (c.length == 100) {
-          await upload_file_data_chunk(file_id, k, c);
-          c = [];
-          k++;
-        }
-      }
-      if (c !== []) {
-        await upload_file_data_chunk(file_id, k, c);
-        c = [];
-        k++;
-      }
-      await vfscCreateFile(window.location.hash.split("#/files")[1], e.target.files[0].name, file_id, k);
-      update_file_list(window.location.hash.split("#/files")[1]);
-    })
+  document.querySelector("input[type=file]").addEventListener("change", async (e) => {
+    var currentPath = window.location.hash.split("#/files")[1];
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onloadend = async () => {
+      await newFile(currentPath, file.name, reader.result);
+      await update_file_list(currentPath);
+      telemetry("client", "success", "File uploaded successfully");
+    };
+    reader.readAsDataURL(file);
+  }
   );
 }
 export async function main(hash) {
@@ -117,15 +103,7 @@ export async function main(hash) {
   if (currentPath.endsWith("/")) {
     update_file_list(currentPath);
   } else {
-    const vfscFileInfo = await vfscGetFile(decodeURIComponent(currentPath));
-    try {
-      load_file_vfsc(vfscFileInfo["id"], JSON.parse(localStorage.keyRing).fileKeyRing.myKeys.mainKey, vfscFileInfo["size"]);
-    } catch (e) {
-      telemetry("client", "error", "Error while loading file:\n" + e);
-      location.hash = "#/files/";
-    }
-    const parentPath = removeFileFromPath(currentPath);
-    update_file_list(parentPath);
+    openFile(currentPath);
   }
 }
 
@@ -136,7 +114,7 @@ function removeFileFromPath(path) {
 }
 
 async function update_file_list(currentpath) {
-  var folderContent = await vfscListContent(currentpath);
+  var folderContent = await listFolderContent(currentpath);
   var flist = [];
   for (let i = 0; i < folderContent.length; i++) {
     const element = folderContent[i];
@@ -174,7 +152,7 @@ async function update_file_list(currentpath) {
       {
         text: "Delete", //Delete
         click: async (e) => {
-          await vfscDelete(currentpath + e.closest(".synxit-list-box").dataset.name);
+          await deletePath(currentpath + e.closest(".synxit-list-box").dataset.name);
           await update_file_list(currentpath);
         },
       },
@@ -212,114 +190,23 @@ function update_file_top_bar(path) {
   });
 }
 
-function chunkSubstr(str, size) {
-  const numChunks = Math.ceil(str.length / size);
-  const chunks = new Array(numChunks);
+async function openFile(file) {
+  const fileURI = await getFile(file);
+  const fileType = fileURI.split(",")[0];
 
-  for (let i = 0, o = 0; i < numChunks; ++i, o += size) {
-    chunks[i] = str.substr(o, size);
-  }
-
-  return chunks;
-}
-
-function uploadFilesToFileChunks(e, aesKey, callback) {
-  // Get a reference to the file
-  const file = e.target.files[0];
-
-  // Encode the file using the FileReader API
-  const reader = new FileReader();
-  reader.onloadend = async () => {
-    // Use a regex to remove data url part
-    const resultSplit = reader.result.split(",");
-    const base64String = resultSplit[1];
-    const fileChunks = chunkSubstr(base64String, 1024 * 8);
-    var r = [];
-    r.push(JSON.parse(await encryptAes(resultSplit[0], aesKey)));
-    for (let i = 0; i < fileChunks.length; i++) {
-      r.push(JSON.parse(await encryptAes(fileChunks[i], aesKey)));
-    }
-    callback(r);
-  };
-  reader.readAsDataURL(file);
-}
-
-async function decryptFileChunks(c, aesKey, callback) {
-  callback((await decryptAes(JSON.stringify(c[0]), aesKey)) + ",", 0, c.length);
-  for (let i = 1; i < c.length; i++) {
-    callback(await decryptAes(JSON.stringify(c[i]), aesKey), i, c.length);
-  }
-}
-
-async function upload_file_data_chunk(file, chunk, content) {
-  let url = getServerEndpoint() + "api/files";
-  var data = JSON.stringify({
-    function: "upload_file_chunk",
-    session: localStorage.getItem("session"),
-    data: {
-      file: file,
-      chunk: chunk,
-      content: content,
-    },
-  });
-  return await makeRequest(url, data);
-}
-
-async function get_file_data_chunk(file, chunk) {
-  let url = getServerEndpoint() + "api/files";
-  var data = JSON.stringify({
-    function: "get_file_chunk",
-    session: localStorage.getItem("session"),
-    data: {
-      file: file,
-      chunk: chunk,
-    },
-  });
-  return await makeRequest(url, data);
-}
-
-async function load_file_vfsc(file, key, size) {
-  const aesKey = await importAESCryptoKey(key);
-  var x = [];
-  for (let i = 0; i < size; i++) {
-    var chunk = await get_file_data_chunk(file, i);
-    if (chunk.success) {
-      if (i == 0) {
-        // select("#synxit-file-app-main-list").showLoader();
-      }
-      for (let k = 0; k < chunk["data"].length; k++) {
-        x.push(chunk["data"][k]);
-      }
-    } else {
-      telemetry("server", "error", "file chunk not found, abort file chunk loading [file: " + file + ", chunk_id: " + i + "] ");
-      return false;
-    }
-  }
   telemetry("client", "success", "Downloaded all chunks successfully");
-
-  var fileURI = "";
-  var fileType = "";
-  decryptFileChunks(x, aesKey, (c, p, f) => {
-    fileURI += c;
-    if (p === 0) {
-      fileType = c;
-    }
-    if (p + 1 === f) {
-      if (fileType.startsWith("data:video/")) {
-        openFile('<video style="width: calc(100% - 40px); height: calc(100% - 40px); padding: 15px 20px; object-fit: contain" controls id="file-view-element"></video>');
-        document.getElementById("file-view-element").src = fileURI;
-      } else if (fileType.startsWith("data:image/")) {
-        openFile('<img style="object-fit: contain; max-width: 100%; max-height: 100%; width: auto; height: auto; z-index: 10" id="file-view-element" />');
-        document.getElementById("file-view-element").src = fileURI;
-      } else {
-        downloadURI(fileURI, "file");
-      }
-      telemetry("client", "success", "All Chunks decrypted");
-    }
-  });
+  if (fileType.startsWith("data:video/")) {
+    openFileModal('<video style="width: calc(100% - 40px); height: calc(100% - 40px); padding: 15px 20px; object-fit: contain" controls id="file-view-element"></video>');
+    document.getElementById("file-view-element").src = fileURI;
+  } else if (fileType.startsWith("data:image/")) {
+    openFileModal('<img style="object-fit: contain; max-width: 100%; max-height: 100%; width: auto; height: auto; z-index: 10" id="file-view-element" />');
+    document.getElementById("file-view-element").src = fileURI;
+  } else {
+    downloadURI(fileURI, "file");
+  }
 }
 
-function openFile(p) {
+function openFileModal(p) {
   const container = document.createElement("div");
   const closeBtn = document.createElement("button");
   closeBtn.innerText = "X";

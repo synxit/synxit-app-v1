@@ -1,4 +1,4 @@
-import { downloadSynxitRecoveryKey } from "./crypto.mjs";
+import { downloadSynxitRecoveryKey } from "./../synxit-api/crypto.mjs";
 import { translateElement } from "./translate.mjs";
 import { delete_local_storage, makeRequest, getServerEndpoint } from "./utils.mjs";
 
@@ -298,14 +298,14 @@ function render_message(text) {
       text = text.replace(
         e,
         '<div class="tooltip"><b><a class="mention-container"  href="#/' +
-          e +
-          '">' +
-          e +
-          '</a></b><div class="tooltiptext" style="display: flex;"><img style="heigth: 80px; width: 80px;" src="/avatar/' +
-          e.replace("@", "") +
-          '"><span style="font-size: 20px">' +
-          e.replace("@", "") +
-          "</span></div></div>"
+        e +
+        '">' +
+        e +
+        '</a></b><div class="tooltiptext" style="display: flex;"><img style="heigth: 80px; width: 80px;" src="/avatar/' +
+        e.replace("@", "") +
+        '"><span style="font-size: 20px">' +
+        e.replace("@", "") +
+        "</span></div></div>"
       );
     });
   }
